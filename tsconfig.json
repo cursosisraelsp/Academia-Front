@@ -26,6 +26,8 @@
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
+    ".storybook/**/*.ts", // <-- Añade esta línea
+    ".storybook/**/*.tsx", // <-- Y esta línea
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
