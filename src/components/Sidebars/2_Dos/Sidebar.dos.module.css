@@ -1,0 +1,78 @@
+/* Sidebar.module.css */
+
+.sidebarContainer {
+  /* Usamos la variable global definida en :root */
+  font-family: var(--font-family-primary);
+  background-color: #ffffff;
+  /* ... resto de tus estilos */
+  &:hover {
+    /*background-color: #554d4d; *//* Cambia el color de fondo al pasar el mouse */
+    color: #da3a3a; /* Cambia el color del texto al pasar el mouse */
+  }
+}
+
+.sidebarTitle {
+  font-family: var(--font-family-secondary);
+  font-weight: 700;
+}
+.anchura{
+  width: 256px;
+}
+.enlace{
+    text-decoration: none;
+    /*background-color: #838bd1;
+    border: 1px solid #ccc;
+    border-radius: 4px;*/
+    color: black;
+    padding: 8px 16px;
+    width: 50px;
+
+}
+
+
+.linkSinSubrayado {
+  text-decoration: none;
+  color: inherit; /* Evita el color azul predeterminado del navegador */
+}
+
+.botonMenu {
+  background-color: #838bd1;
+  border: none;
+  color: white;
+  padding: 10px 15px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  &:hover {
+    background-color: #06126c; /* Cambia el color de fondo al pasar el mouse */
+    /*font-size: 20px; /* Cambia el tamaño de fuente al pasar el mouse */
+    font-weight: bold; /* Cambia el peso de la fuente al pasar el mouse */
+    text-transform: uppercase; /* Cambia el texto a mayúsculas al pasar el mouse */
+    color: white; /* Cambia el color del texto al pasar el mouse */
+  }
+}
+
+
+.wrapper {
+  background-color: blue;
+  width: 100%;
+  height: 100vh;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.algButton {
+  text-align: -webkit-right;
+
+  color: white;
+  min-width: 100%;
+}
+
+.mnLateral{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
