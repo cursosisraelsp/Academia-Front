@@ -4,12 +4,13 @@ import { FiLogOut } from "react-icons/fi";
 interface LogoutBotonProps {
   tamanho: number;
   colores: string;
+  alineacion:string;
 }
 
-const LogoutBoton = ({ tamanho, colores }: LogoutBotonProps) => {
+const LogoutBoton = ({ tamanho, colores,alineacion }: LogoutBotonProps) => {
   return (
-    <div>
-       <FiLogOut size={tamanho} color={colores} />
+    <div className={alineacion}>
+       <FiLogOut size={tamanho} color={colores}/>
     </div>
   );
 };
