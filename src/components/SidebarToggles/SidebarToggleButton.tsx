@@ -17,18 +17,21 @@ export const SidebarToggleButton: React.FC<SidebarToggleButtonProps> = ({
   className,
 }) => {
   return (
-    <SidebarTrigger
-      onClick={onToggle}
-      isOpen={isOpen}
-      ariaLabel={isOpen ? "Cerrar panel lateral" : "Abrir panel lateral"}
-      className={className}
-    >
-      {/* Cambio dinámico del icono optimizado para accesibilidad (A11y) */}
-      {isOpen ? (
-        <LuPanelLeftClose size={22} aria-hidden="true" />
-      ) : (
-        <LuPanelLeftOpen size={22} aria-hidden="true" />
-      )}
-    </SidebarTrigger>
+    <div className={className}>
+      <SidebarTrigger
+            onClick={onToggle}
+            isOpen={isOpen}
+            ariaLabel={isOpen ? "Cerrar panel lateral" : "Abrir panel lateral"}
+            
+          >
+            {/* Cambio dinámico del icono optimizado para accesibilidad (A11y) */}
+            {isOpen ? (
+              <LuPanelLeftClose size={26} aria-hidden="true" />
+            ) : (
+              <LuPanelLeftOpen size={26} aria-hidden="true" />
+            )}
+          </SidebarTrigger>
+    </div>
+    
   );
 };
