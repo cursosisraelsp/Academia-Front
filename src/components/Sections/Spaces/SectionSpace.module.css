@@ -1,0 +1,38 @@
+:root {
+    --color-border: #ccc;
+}
+.sectionSpace {
+    padding: 2rem 0;
+    border: 1px solid var(--color-border);
+    height: 100vh;
+    /*background-color: #1e5e1e;*/
+    width: 100%;
+}
+
+.sectionSpace h2 {
+    font-size: 1.5rem;
+    margin: 1rem;
+    /*padding: 0.5rem;*/
+}
+.parteIcono{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: end;
+    gap: 1rem;
+    margin: 1rem;
+}
+.parteFormulario{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+
+    background-color: #b82222;
+    max-width: 600px;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    margin: 1rem;
+}
