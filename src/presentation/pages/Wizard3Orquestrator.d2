@@ -1,0 +1,78 @@
+direction: down
+
+# --- Elemento Externos Superior ---
+user: USER {
+  shape: person
+  style.fill: "#5ba2db"
+}
+
+# --- Contenedor Principal (NETWORK) ---
+NETWORK: NETWORK {
+  style.fill: "#e5e7eb"
+  style.stroke-width: 2
+
+  CELL_TOWER: CELL TOWER {
+    style.fill: "#f3f4f6"
+
+    SATELLITES: SATELLITES {
+      shape: cylinder
+      style.fill: "#6ee7b7"
+    }
+
+    TRANSMITTER: TRANSMITTER {
+      shape: rectangle
+      style.fill: "#ffffff"
+    }
+
+    SATELLITES -> TRANSMITTER: SEND
+    SATELLITES -> TRANSMITTER: SEND
+    SATELLITES -> TRANSMITTER: SEND
+  }
+
+  ONLINE_PORTAL: ONLINE PORTAL {
+    style.fill: "#f3f4f6"
+
+    UI: UI {
+      shape: hexagon
+      style.fill: "#a5f3fc"
+    }
+  }
+
+  DATA_PROCESSOR: DATA PROCESSOR {
+    style.fill: "#f3f4f6"
+
+    STORAGE: STORAGE {
+      shape: cylinder
+      style.fill: "#6ee7b7"
+    }
+  }
+}
+
+# --- Elementos Externos Inferiores ---
+api_server: API SERVER {
+  shape: rectangle
+  style.fill: "#ffffff"
+}
+
+logs: LOGS {
+  shape: stored_data
+  style.fill: "#fde047"
+}
+
+# --- Conexiones y Enlaces Externos ---
+
+# Usuario -> Red
+user -> NETWORK.CELL_TOWER.SATELLITES: MAKE CALL
+user -> NETWORK.ONLINE_PORTAL.UI: ACCESS {
+  style.stroke: "#2563eb"
+  style.stroke-dash: 3
+}
+
+# Flujo interno NETWORK
+NETWORK.CELL_TOWER.TRANSMITTER -> NETWORK.DATA_PROCESSOR.STORAGE: PHONE LOGS
+
+# Flujo hacia API Server y Logs
+NETWORK.DATA_PROCESSOR.STORAGE -> api_server
+NETWORK.ONLINE_PORTAL.UI -> api_server: DISPLAY
+
+api_server -> logs: PERSIST

@@ -1,0 +1,68 @@
+direction: right
+
+presentation: Presentation Layer {
+  style.fill: "#f8fafc"
+  style.stroke: "#cbd5e1"
+
+  wizard: WizardOrchestrator {
+    style.fill: "#e0f2fe"
+    style.stroke: "#0284c7"
+  }
+
+  step1: Step1 Component {
+    style.fill: "#f0fdf4"
+    style.stroke: "#16a34a"
+  }
+
+  step2: Step2 Component {
+    style.fill: "#f0fdf4"
+    style.stroke: "#16a34a"
+  }
+
+  useWizardState: "useWizardState(2)" {
+    shape: hexagon
+    style.fill: "#fef3c7"
+    style.stroke: "#d97706"
+  }
+}
+
+form_management: Form & Validation {
+  style.fill: "#f8fafc"
+  style.stroke: "#cbd5e1"
+
+  rhf: "React Hook Form (FormProvider)" {
+    shape: rectangle
+    style.fill: "#fae8ff"
+    style.stroke: "#c026d3"
+  }
+
+  zod: "Zod Resolver (wizardSchema)" {
+    shape: rectangle
+    style.fill: "#fae8ff"
+    style.stroke: "#c026d3"
+  }
+}
+
+domain: Domain Layer {
+  style.fill: "#f8fafc"
+  style.stroke: "#cbd5e1"
+
+  use_case: SubmitWizardUseCase {
+    shape: class
+    style.fill: "#fff7ed"
+    style.stroke: "#ea580c"
+  }
+}
+
+# --- Conexiones ---
+presentation.wizard -> presentation.useWizardState: "Controla estado"
+presentation.wizard -> presentation.step1: "Paso 1"
+presentation.wizard -> presentation.step2: "Paso 2"
+
+presentation.wizard -> form_management.rhf: "Usa contexto"
+form_management.rhf -> form_management.zod: "Valida schema"
+
+presentation.wizard -> domain.use_case: "onSubmit -> execute()" {
+  style.stroke: "#16a34a"
+  style.stroke-width: 2
+}

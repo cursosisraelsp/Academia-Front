@@ -1,0 +1,28 @@
+graph TD
+    %% Estilos de los nodos
+    classDef pres fill:#3B82F6,stroke:#1D4ED8,stroke-width:2px,color:#fff;
+    classDef infra fill:#10B981,stroke:#047857,stroke-width:2px,color:#fff;
+    classDef core fill:#F59E0B,stroke:#B45309,stroke-width:2px,color:#fff;
+
+    subgraph Presentation_Layer ["Capa de Presentación"]
+        WP["WizardPage.tsx<br/><i>(Página Principal)</i>"]:::pres
+        WO["WizardOrchestrator<br/><i>(Componente UI MultiStep)</i>"]:::pres
+    end
+
+    subgraph Infrastructure_Layer ["Capa de Infraestructura"]
+        ASWA["ApiSubmitWizardAdapter<br/><i>('https://api.tu-dominio.com')</i>"]:::infra
+    end
+
+    subgraph Abstraction_Contract ["Contrato / Interfaz (DIP)"]
+        SUC["submitUseCase<br/><i>(Prop / Interface)</i>"]:::core
+    end
+
+    %% Relaciones
+    WP -->|"1. Instancia"| ASWA
+    WP -->|"2. Renderiza e Inyecta prop"| WO
+    WO -.->|"3. Satisface contrato"| SUC
+    ASWA == "Implementa / Se pasa como" ==> SUC
+
+    %% Notas explicativas
+    note1[DIP: WizardOrchestrator no depende<br/>de la implementación de la API,<br/>recibe el adapter por Props]
+    WO --- note1

@@ -1,0 +1,12 @@
+sequenceDiagram
+    autonumber
+    actor User as Usuario
+    participant WP as WizardPage (Page)
+    participant Adapter as ApiSubmitWizardAdapter (Infra)
+    participant Orchestrator as WizardOrchestrator (UI Component)
+
+    User->>WP: Accede a la ruta / registro
+    Note over WP,Adapter: Se evalúa el archivo y se crea la instancia
+    WP->>Adapter: new ApiSubmitWizardAdapter('https://api...')
+    WP->>Orchestrator: Renderiza <WizardOrchestrator submitUseCase={submitWizardService} />
+    Note over Orchestrator: El orquestador usa la interfaz<br/>sin saber si es API, Mock o LocalStorage
