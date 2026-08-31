@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import styles from './Sidebar.dos.module.css';
 
-import { useSidebar } from '../../../hooks/UseSideBar';
+import { useSidebar } from '../../../application/UseSideBar';
 import { SidebarToggleButton } from '../../SidebarToggles/SidebarToggleButton';
 import ButtonLogout from '@/components/Buttons/Logout/ButtonLogout';
 
